@@ -1,0 +1,64 @@
+
+=== STEP 0: ORIGINAL FILES (SHA-256) ===
+99328a28d140fd92594e903f4e2d2bc486c91cb2d49118ada55acbb7b4d783aa  data.csv
+492c5209b82f337586ee07af51e841fea4ca7c4052a0635a4ecc80f464e2588a  docs\reports\audit.txt
+bc6a39d5290f76f8e1dc39b83cc3005fb7ee754ef0658cba9747ed78f6f214e8  docs\salary.txt
+cac470d4dd19b4095fac9c86952dc30527d9d95d5536607c775d0b3e6a7b7e0a  images\photo.bin
+
+=== STEP 1: INIT - generate key file ===
+[INIT] key file created: demo_dir\vault.key (scrypt + AES-256-GCM wrapped data key)
+
+=== STEP 2: SECURE KEY BACKUP ===
+[BACKUP] C:\Users\Hp\OneDrive\Desktop\workora\files\vault_key_backups\vault.key.20261206-155325.bak (mode 600) + checksum file
+   ['vault.key.20261206-155325.bak', 'vault.key.20261206-155325.bak.sha256']
+
+=== STEP 3: ENCRYPT WHOLE DIRECTORY (recursive) ===
+[ENCRYPT] data.csv  sha256=99328a28d140fd92...
+[ENCRYPT] docs\salary.txt  sha256=bc6a39d5290f76f8...
+[ENCRYPT] docs\reports\audit.txt  sha256=492c5209b82f3375...
+[ENCRYPT] images\photo.bin  sha256=cac470d4dd19b409...
+[DONE] 4 file(s) encrypted
+   data.csv.enc
+   vault.key
+   docs\salary.txt.enc
+   docs\reports\audit.txt.enc
+   images\photo.bin.enc
+
+=== STEP 4: VERIFY INTEGRITY ===
+[VERIFY] 4 ok, 0 failed
+
+=== STEP 5: WRONG PASSPHRASE TEST ===
+[AUTH-FAIL] wrong master passphrase or corrupted key file
+Wrong passphrase or corrupted key file.
+(correctly rejected)
+
+=== STEP 6: KEY LOSS - delete vault.key, restore from backup ===
+vault.key deleted!
+[RESTORE-KEY] key file restored from vault.key.20261206-155325.bak (checksum OK)
+
+=== STEP 7: DECRYPT / RESTORE DIRECTORY ===
+[DECRYPT] data.csv  sha256=99328a28d140fd92...
+[DECRYPT] docs\salary.txt  sha256=bc6a39d5290f76f8...
+[DECRYPT] docs\reports\audit.txt  sha256=492c5209b82f3375...
+[DECRYPT] images\photo.bin  sha256=cac470d4dd19b409...
+[DONE] 4 file(s) decrypted
+
+=== STEP 8: COMPARE HASHES (no data corruption) ===
+99328a28d140fd92594e903f4e2d2bc486c91cb2d49118ada55acbb7b4d783aa  data.csv
+492c5209b82f337586ee07af51e841fea4ca7c4052a0635a4ecc80f464e2588a  docs\reports\audit.txt
+bc6a39d5290f76f8e1dc39b83cc3005fb7ee754ef0658cba9747ed78f6f214e8  docs\salary.txt
+cac470d4dd19b4095fac9c86952dc30527d9d95d5536607c775d0b3e6a7b7e0a  images\photo.bin
+RESULT: ALL FILES RESTORED IDENTICALLY - NO DATA CORRUPTION
+
+=== STEP 9: TAMPER DETECTION (encrypt again, flip one byte) ===
+[ENCRYPT] data.csv  sha256=99328a28d140fd92...
+[ENCRYPT] docs\salary.txt  sha256=bc6a39d5290f76f8...
+[ENCRYPT] docs\reports\audit.txt  sha256=492c5209b82f3375...
+[ENCRYPT] images\photo.bin  sha256=cac470d4dd19b409...
+[DONE] 4 file(s) encrypted
+[DECRYPT] data.csv  sha256=99328a28d140fd92...
+[TAMPER] authentication failed, file left untouched: docs\salary.txt.enc
+[DECRYPT] docs\reports\audit.txt  sha256=492c5209b82f3375...
+[DECRYPT] images\photo.bin  sha256=cac470d4dd19b409...
+[DONE] 3 file(s) decrypted
+(tampered file was refused and left untouched; the other files restored)
